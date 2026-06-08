@@ -1,0 +1,43 @@
+---
+description: Notes demonstrator project rules
+globs:
+alwaysApply: true
+---
+
+# Notes App — Cursor Working Rules
+
+Read `SPECS.md` and `CURSOR_ROADMAP.md` before making changes.
+
+## Phase-bounded work
+
+- Complete one roadmap phase at a time.
+- State files to create or modify before editing.
+- Add or update tests for new behavior.
+- Run every verification command for the current phase.
+- Report commands run and whether they passed.
+- Stop if a required check fails unless the failure can be fixed within the phase.
+- Avoid unrelated refactoring and dependencies.
+
+## Locked API contract
+
+- Routes use `/notes` with no version prefix.
+- `POST /notes` → `201 Created`
+- `GET /notes` → `200 OK`, ordered by `created_at DESC, id DESC`
+- `GET/PUT/DELETE /notes/{note_id}` → missing note returns `404` with `{"detail": "Note not found"}`
+- `PUT` requires both `title` and `content` (full replacement)
+- `DELETE` → `200` with `{"message": "Note deleted successfully"}`
+- Titles are trimmed; whitespace-only titles are invalid; max 200 characters
+- Content is required but may be empty; stored exactly as submitted
+- Timestamps are UTC, timezone-aware, server-generated
+
+## Architecture
+
+- Backend: FastAPI, sync SQLAlchemy, Alembic, layered routes → services → repositories
+- Frontend: React, TypeScript, Vite, React Router, native fetch via `notesApi.ts`
+- Database schema: Alembic only (no `create_all()` in production, no `init.sql`)
+- Tests: unit tests without PostgreSQL; integration tests with dedicated test DB
+
+## Git workflow
+
+- One branch or small commit per phase.
+- Suggested format: `type(scope): description`
