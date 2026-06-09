@@ -24,6 +24,14 @@ describe("notesApi", () => {
 
     const note = await notesApi.createNote({ title: "Test", content: "Body" });
     expect(note.id).toBe(1);
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/notes$/),
+      expect.objectContaining({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "Test", content: "Body" }),
+      }),
+    );
   });
 
   it("throws ApiError on 404", async () => {

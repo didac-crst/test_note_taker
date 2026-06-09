@@ -136,9 +136,9 @@ npm run build
 | `GET /health` | 200 | `{"status":"ok"}` |
 | `POST /notes` | 201 | Created note |
 | `GET /notes` | 200 | All notes, newest first |
-| `GET /notes/{id}` | 200 / 404 | One note |
-| `PUT /notes/{id}` | 200 / 404 | Replaced note |
-| `DELETE /notes/{id}` | 200 / 404 | `{"message":"Note deleted successfully"}` |
+| `GET /notes/{note_id}` | 200 / 404 | One note |
+| `PUT /notes/{note_id}` | 200 / 404 | Replaced note |
+| `DELETE /notes/{note_id}` | 200 / 404 | `{"message":"Note deleted successfully"}` |
 
 Validation errors return `422`. Missing notes return `404` with `{"detail":"Note not found"}`.
 

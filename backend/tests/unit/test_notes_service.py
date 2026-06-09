@@ -33,6 +33,20 @@ def test_create_note_rejects_whitespace_title() -> None:
         NoteCreate(title="   ", content="Body")
 
 
+def test_list_notes(service: NotesService) -> None:
+    notes = [
+        Note(id=1, title="First", content="One"),
+        Note(id=2, title="Second", content="Two"),
+    ]
+    service._repository.list_all = MagicMock(return_value=notes)  # type: ignore[method-assign]
+
+    result = service.list_notes()
+
+    assert len(result) == 2
+    assert result[0].title == "First"
+    service._repository.list_all.assert_called_once_with()
+
+
 def test_get_note_not_found(service: NotesService, mock_db: MagicMock) -> None:
     service._repository.get_by_id = MagicMock(return_value=None)  # type: ignore[method-assign]
 

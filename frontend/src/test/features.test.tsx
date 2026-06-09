@@ -113,6 +113,22 @@ describe("NoteForm", () => {
       expect(onSubmit).toHaveBeenCalledWith({ title: "My note", content: "Content body" });
     });
   });
+
+  it("submits an empty content value", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <NoteForm submitLabel="Save" onSubmit={onSubmit} onCancel={vi.fn()} />,
+    );
+
+    await user.type(screen.getByLabelText("Title"), "Empty content");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith({ title: "Empty content", content: "" });
+    });
+  });
 });
 
 describe("Delete confirmation", () => {
@@ -169,6 +185,7 @@ describe("Delete confirmation", () => {
 
     await waitFor(() => {
       expect(notesApi.deleteNote).toHaveBeenCalledTimes(1);
+      expect(notesApi.deleteNote).toHaveBeenCalledWith(1);
     });
   });
 });

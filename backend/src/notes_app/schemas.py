@@ -3,7 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-class NoteCreate(BaseModel):
+class NoteWrite(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     content: str
 
@@ -16,17 +16,12 @@ class NoteCreate(BaseModel):
         return trimmed
 
 
-class NoteUpdate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    content: str
+class NoteCreate(NoteWrite):
+    pass
 
-    @field_validator("title")
-    @classmethod
-    def validate_title(cls, value: str) -> str:
-        trimmed = value.strip()
-        if not trimmed:
-            raise ValueError("Title must not be empty or whitespace-only")
-        return trimmed
+
+class NoteUpdate(NoteWrite):
+    pass
 
 
 class NoteResponse(BaseModel):

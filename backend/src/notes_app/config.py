@@ -1,3 +1,4 @@
+import json
 from functools import lru_cache
 
 from pydantic import Field, field_validator
@@ -14,15 +15,15 @@ class Settings(BaseSettings):
     @classmethod
     def parse_cors_origins(cls, value: object) -> list[str]:
         if isinstance(value, str):
-            import json
-
             parsed = json.loads(value)
             if not isinstance(parsed, list):
-                raise ValueError("CORS_ORIGINS must be a JSON array of strings")
+                raise ValueError(
+                    "CORS_ORIGINS must be a JSON array string or a Python list of strings"
+                )
             return [str(origin) for origin in parsed]
         if isinstance(value, list):
             return [str(origin) for origin in value]
-        raise ValueError("CORS_ORIGINS must be a JSON array of strings")
+        raise ValueError("CORS_ORIGINS must be a JSON array string or a Python list of strings")
 
 
 @lru_cache

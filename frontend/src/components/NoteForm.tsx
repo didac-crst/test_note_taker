@@ -71,7 +71,6 @@ export default function NoteForm({
           name="content"
           value={content}
           onChange={(event) => setContent(event.target.value)}
-          required
         />
       </div>
 
